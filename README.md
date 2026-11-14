@@ -2,6 +2,8 @@
 
 # 给 AI Agent 装上状态机与记忆
 
+**Aigis v1.9.5 公开内测** — 给 Claude Code 加上人类在环写入门禁的 Windows 桌面端。源码私有，公开二进制与白帽挑战。[下载体验 →](https://github.com/lss486558354-ship-it/Aigis-Trace-Releases)
+
 **刘水生 / Liu Shuisheng** · 2027 届应届生
 
 **求职方向**：Agent 基建 / AI 应用工程 / AI Native 全栈
