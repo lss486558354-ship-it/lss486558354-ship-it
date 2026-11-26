@@ -2,13 +2,18 @@
 
 # 给 AI Agent 装上状态机与记忆
 
-**Aigis v1.9.5 公开内测** — 给 Claude Code 加上人类在环写入门禁的 Windows 桌面端。源码私有，公开二进制与白帽挑战。[下载体验 →](https://github.com/lss486558354-ship-it/Aigis-Trace-Releases)
+*从 LongRun 到 Aigis：同一套状态机、单轮写租约与门禁的工程演进。*
+
+**Aigis 公开 beta v1.9.5；当前 Pre-release v1.9.20（未签名，非稳定版）** — 给 Claude Code 加上人类在环写入门禁的 Windows 桌面端。源码私有，公开二进制与白帽挑战。[下载体验 →](https://github.com/lss486558354-ship-it/Aigis-Trace-Releases)
 
 **刘水生 / Liu Shuisheng** · 2027 届应届生
 
 **求职方向**：Agent 基建 / AI 应用工程 / AI Native 全栈
 
 [**简历与项目演示 →**](https://78456.tech/cv) · [邮箱](mailto:lss486558354@gmail.com) · [GitHub](https://github.com/lss486558354-ship-it)
+
+**Built with AI, Reviewed by Human.**  
+AI 辅助生成，测试与人工审查兜底；不把模型输出直接当成结论。
 
 ![Python](https://img.shields.io/badge/Python-3.10--3.12-3776AB?logo=python&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-52%20%2B%2047-0A9EDC?logo=pytest&logoColor=white)
@@ -19,18 +24,16 @@
 
 ---
 
-> **Agent 的运作，就像跟产品经理对接。**
->
-> **对话态（只读）**：与 Agent 对齐颗粒度——澄清需求、探讨方案；
-> **执行态（可写）**：审核通过方案后的任务下发——闭门写代码，绝不瞎发散。
+> **Agent 的运作，就像跟产品经理对接：**
+> 对话态只读，先对齐需求；执行态可写，再闭门交付。
 
 ## 定位
 
-重度 AI Native 开发者，专注 AI Agent 的底层约束：**执行状态机、单轮写租约、MCP 白盒记忆路由、项目级工作区隔离**。
+重度 AI Native 开发者，专注 AI Agent 的底层约束：**执行状态机、单轮写租约（single-turn write lease）、MCP 白盒记忆路由、项目级工作区隔离**。
 
 电气工程背景，能从 STM32 固件下到 Linux 自动化，也能用测试和可复现实验，把 AI 生成的代码约束成可交付系统。
 
-**可验证的数据**：52 + 47 个 pytest · 7 态状态机 · 4 个 MCP 工具 · 8.5k 行商业交付 · CI 覆盖 Python 3.10–3.12。
+**可验证的数据**：52 + 47 个 pytest（LongRun v3 + memory-router v2，公开仓库）· 7 态状态机 · 4 个 MCP 工具 · 8.5k 行商业交付 · CI 覆盖 Python 3.10–3.12。
 
 ---
 
@@ -55,6 +58,8 @@ agent-longrun demo
 ```
 
 > 预期输出：`OK: checkpoint -> resume -> single-turn write lease -> finish`
+>
+> Aigis 固定依赖 LongRun v4 `0.4.1`；本仓库 v3 展示同一套状态机与租约设计的公开演进线。
 
 ### 项目矩阵
 
@@ -86,7 +91,7 @@ agent-longrun demo
 
 - **只写跑过的数字**：测试数、线上状态、检索指标都能在仓库或站点复现。
 - **先把边界写进代码**：不靠 Prompt 祈祷 Agent 遵守流程，靠状态机、租约和失败路径。
-- **Built with AI, Reviewed by Human.** 不隐藏 AI 辅助，也不把 AI 的产出直接当成自己的结论。
+- **AI 辅助，人类负责。** 不隐藏 AI 辅助，也不把模型输出直接当成结论；测试、审查和回退路径都要能落地。
 
 ---
 
